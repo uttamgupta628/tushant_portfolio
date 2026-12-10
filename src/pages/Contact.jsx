@@ -9,8 +9,8 @@ import CTA from '../components/CTA'
 import { PROJECT_TYPES } from '../data'
 
 const INFO = [
-  { icon: Phone, label: 'Phone', value: '+91 78754 73210', href: 'tel:+917875473210' },
-  { icon: Mail, label: 'Email', value: 'hello@binarybossess.com', href: 'mailto:hello@binarybossess.com' },
+  { icon: Phone, label: 'Phone', value: '+91 7020690949', href: 'tel:+917020690949' },
+  { icon: Mail, label: 'Email', value: 'trushant@binarybossess.com', href: 'mailto:trushant@binarybossess.com' },
   { icon: MapPin, label: 'Location', value: 'Nagpur, Maharashtra, India' },
 ]
 const PERKS = [
@@ -18,6 +18,13 @@ const PERKS = [
   { icon: Handshake, t: 'Project Consultation', d: 'Discuss ideas & get guidance' },
   { icon: Layers, t: 'Solution & Timeline', d: 'Get a clear plan & estimate' },
   { icon: ShieldCheck, t: 'Confidentiality', d: 'Your idea is 100% safe with us' },
+]
+
+const SOCIALS = [
+  { icon: FaLinkedinIn, label: 'LinkedIn', href: 'https://www.linkedin.com/in/trushant-raut-02790269' },
+  { icon: () => <span className="text-xl font-extrabold leading-none">up</span>, label: 'Upwork', href: 'https://www.upwork.com/freelancers/~018a069693862d5517' },
+  { icon: FaGithub, label: 'GitHub', href: '#' },
+  { icon: FaYoutube, label: 'YouTube', href: '#' },
 ]
 
 function Field({ icon: I, children }) {
@@ -33,7 +40,7 @@ export default function Contact() {
     e.preventDefault()
     // Demo only: swap for a real endpoint (Formspree, EmailJS, your Express API, ...)
     const body = encodeURIComponent(`Name: ${f.name}\nEmail: ${f.email}\nPhone: ${f.phone}\nType: ${f.type}\n\n${f.details}`)
-    window.open(`mailto:hello@binarybossess.com?subject=${encodeURIComponent('New project enquiry')}&body=${body}`, '_self')
+    window.open(`mailto:trushant@binarybossess.com?subject=${encodeURIComponent('New project enquiry')}&body=${body}`, '_self')
     setSent(true)
     setTimeout(() => setSent(false), 5000)
   }
@@ -56,9 +63,20 @@ export default function Contact() {
           </div>
           <h3 className="mt-6 text-xl font-semibold">Connect With Us</h3>
           <div className="mt-4 flex gap-3">
-            {[[FaLinkedinIn, 'LinkedIn'], [() => <span className="text-xl font-extrabold leading-none">up</span>, 'Upwork'], [FaGithub, 'GitHub'], [FaYoutube, 'YouTube']].map(([I, l]) => (
-              <a key={l} href="#" aria-label={l} className="flex h-14 w-14 items-center justify-center rounded-xl border border-gold-500/40 bg-white/[0.03] text-white transition-all hover:-translate-y-1.5 hover:border-gold-400 hover:text-gold-300 hover:shadow-glow-sm"><I size={24} /></a>
-            ))}
+            {SOCIALS.map(({ icon: I, label, href }) => {
+              const external = href !== '#'
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="flex h-14 w-14 items-center justify-center rounded-xl border border-gold-500/40 bg-white/[0.03] text-white transition-all hover:-translate-y-1.5 hover:border-gold-400 hover:text-gold-300 hover:shadow-glow-sm"
+                >
+                  <I size={24} />
+                </a>
+              )
+            })}
           </div>
           <div className="relative mt-6 h-40 overflow-hidden rounded-2xl border border-gold-500/50 bg-[#0d1117]">
             <div className="absolute inset-0 opacity-50 [background:repeating-linear-gradient(35deg,transparent_0_38px,rgba(255,255,255,.06)_38px_40px),repeating-linear-gradient(-55deg,transparent_0_52px,rgba(255,255,255,.05)_52px_54px)]" />
