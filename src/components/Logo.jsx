@@ -23,9 +23,9 @@ export function LogoMark({ className = 'h-10 w-10' }) {
 export default function Logo({ size = 'md' }) {
   return (
     <img
-      src="/images/logo.jpeg"
+      src="/images/logo.png"
       alt="Binary Bossess Software Solutions"
-      className={`select-none object-contain mix-blend-lighten ${size === 'lg' ? 'h-20' : 'h-14 sm:h-16'} w-auto`}
+      className={`select-none object-contain mix-blend-lighten ${size === 'lg' ? 'h-32' : 'h-[72px] sm:h-24'} w-auto`}
       draggable={false}
     />
   )

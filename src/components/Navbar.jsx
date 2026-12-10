@@ -25,7 +25,7 @@ export default function Navbar() {
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${scrolled ? 'border-b border-gold-500/20 bg-black/75 backdrop-blur-xl' : 'bg-transparent'}`}
     >
-      <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[88px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link to="/" aria-label="Binary Bossess home"><Logo /></Link>
 
         <nav className="hidden items-center gap-8 lg:flex">
